@@ -18,7 +18,7 @@ Clone the factotum_ws repo to your development environment and change directory 
 
     `docker images`
 
-3. You can then run the image with the following command:
+3. You can then run the server with the following command:
     `docker run --net=host -v /path/to/factotum_ws:/app factotum_ws:dev`
 
 4. To lint the files in the container, you can run (check `lint - h` for args): 
@@ -27,4 +27,4 @@ Clone the factotum_ws repo to your development environment and change directory 
 
 5. To run the tests:
 
-    `docker run --net=host -v /path/to/factotum_ws:/app factotum_ws:dev`
+    `docker run --net=host -v /path/to/factotum_ws:/app factotum_ws:dev test`
