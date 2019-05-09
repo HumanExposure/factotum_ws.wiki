@@ -1,6 +1,6 @@
 Clone the factotum_ws repo to your development environment and change directory into the `/path/to/factotum_ws`. Ensure that you have docker installed, you can test by running `docker run hello-world`.
 
-1. copy the env.template file and name it `.env`, adjust the lines below to match with what will work in your MySQl DB:
+1. copy the env.template file and name it `.env`, adjust the lines below to match with what will work in your MySQL DB:
 
      `FLASK_SQL_USER="factotum_user"`
 
