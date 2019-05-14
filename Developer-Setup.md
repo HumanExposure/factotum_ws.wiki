@@ -40,12 +40,13 @@ You'll need to rerun this anytime the requirements change.
 
 At the root of your local repository, run
 ```bash
-docker run --rm --net=host -v"$(pwd)":/app factotum_ws:dev
+docker run --rm --net=host -p 5000:5000 -v"$(pwd)":/app factotum_ws:dev
 ```
 
 * `docker build`: instantiate the Docker image running process
 * `--rm`: remove the newly created Docker container after running it. There's no need to keep it around since it is stateless.
 * `--net=host`: bind the Docker image network interface to the hosts interface. This removes the need to forward ports and allows you to access the server as if it were run as bare metal.
+* `-p 5000:5000`: forward port 5000 on the host to port 5000 on the Docker container. This is not typically needed, but if `--net=host` silently fails this is a good fallback. 
 * `-v"$(pwd)":/app`: mount the repo so that the Docker container can access the files. Use an absolute path to the local repository instead of `"$(pwd)"` if you plan on running this command in a different directory.
 * `factotum_ws:dev`: the image to run
 
@@ -102,7 +103,7 @@ At the root of your local repository, run...
 #### Docker
 
 ```bash
-docker run --rm --net=host -v"$(pwd)":/app factotum_ws:dev runserver
+docker run --rm --net=host -p 5000:5000 -v"$(pwd)":/app factotum_ws:dev runserver
 ```
 
 #### Bare metal
@@ -118,7 +119,7 @@ At the root of your local repository, run...
 #### Docker
 
 ```bash
-docker run --rm --net=host -v"$(pwd)":/app factotum_ws:dev test
+docker run --rm --net=host -p 5000:5000 -v"$(pwd)":/app factotum_ws:dev test
 ```
 
 #### Bare metal
@@ -136,7 +137,7 @@ At the root of your local repository, run...
 #### Docker
 
 ```bash
-docker run --rm --net=host -v"$(pwd)":/app factotum_ws:dev lint
+docker run --rm --net=host -p 5000:5000 -v"$(pwd)":/app factotum_ws:dev lint
 ```
 
 #### Bare metal
@@ -154,9 +155,9 @@ At the root of your local repository, run...
 #### Docker
 
 ```bash
-docker run --rm --net=host -v"$(pwd)":/app factotum_ws:dev -h
-docker run --rm --net=host -v"$(pwd)":/app factotum_ws:dev test -h
-docker run --rm --net=host -v"$(pwd)":/app factotum_ws:dev lint -h
+docker run --rm --net=host -p 5000:5000 -v"$(pwd)":/app factotum_ws:dev -h
+docker run --rm --net=host -p 5000:5000 -v"$(pwd)":/app factotum_ws:dev test -h
+docker run --rm --net=host -p 5000:5000 -v"$(pwd)":/app factotum_ws:dev lint -h
 ```
 
 #### Bare metal
