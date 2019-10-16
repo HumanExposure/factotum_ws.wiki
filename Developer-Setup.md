@@ -38,7 +38,7 @@ Note the `...@dev` in this line of [`requirements.txt`](https://github.com/Human
 
 The `HEAD` of the `dev` branches in both of these repositories are to always be compatible with each other. On the same token, the `HEAD` of this repository may _not_ be compatible with a stale installation of [`factotum/dashboard`](https://github.com/HumanExposure/factotum/tree/dev/dashboard). A reinstallation of [`requirements.txt`](https://github.com/HumanExposure/factotum_ws/blob/dev/requirements.txt) will get you back in sync.
 
-To preform a reinstallation, include the `-I` flag in your `pip` command:
+To perform a reinstallation, include the `-I` flag in your `pip` command:
 
 ```shell
 pip install -I -r requirements.txt
